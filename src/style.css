@@ -37,24 +37,8 @@
 }
 @media (min-width: 900px) { :root { --gutter: 48px; } }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101216;
-    --surface: #171A20;
-    --paper-2: #171A20;
-    --tile: #1B1E25;
-    --ink: #EFEBE3;
-    --ink-soft: #B4B9C4;
-    --accent: #A9BDE6;
-    --gold-text: #D9B979;
-    --line: rgba(239, 235, 227, .14);
-    --badge-ai-bg: #A9BDE6;
-    --badge-ai-fg: #101216;
-    --badge-real-bg: #EFEBE3;
-    --badge-real-fg: #101216;
-    --seal: #C4473A;
-  }
-}
+/* 다크 모드 자동 전환 끔 (12/2: 아이패드·다크 모드 창에서 한지 바탕이 검게 보이던 문제) — 항상 한지 바탕 */
+:root { color-scheme: light; }
 
 /* ── 글자 크기 3단계: 기본 본문 18px ── */
 html { font-size: 112.5%; }
