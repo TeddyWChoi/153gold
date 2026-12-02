@@ -24,7 +24,7 @@ function bar(a, b, r, mat) {
 }
 
 // 임시 모델: 정육면체 프레임 + 선으로 그린 물고기 + 고리
-function buildTempPendant() {
+export function buildTempPendant() {
   const mat = goldMaterial();
   const g = new THREE.Group();
   const h = 1;

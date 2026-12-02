@@ -149,14 +149,51 @@ export function home() {
   };
 
   return `
-  <section class="hero" aria-labelledby="hero-h">
+  <!-- 첫 화면: 스크롤로 보는 153 이야기 (3D) -->
+  <section class="story-hero" aria-label="153 이야기" data-ch="0">
+    <div class="sh-sticky">
+      <canvas class="sh-canvas" aria-label="153 이야기 3D 렌더: 그물, 정육면체 세 개, 큐브 물고기"></canvas>
+      <div class="sh-copy">
+        <div class="sh-ch is-on">
+          <p class="label">01 · 요한복음 21장</p>
+          <h1 class="sh-title"><span>밤새 비어 있던 그물,</span> <span>믿고 다시 던지자</span> <span><em>153</em>마리</span></h1>
+          <p class="sh-text">그래도 그물은 찢어지지 않았습니다.</p>
+        </div>
+        <div class="sh-ch">
+          <p class="label">02 · 트리플 큐브 수</p>
+          <h2 class="sh-title"><span>1³ + 5³ + 3³</span> <span>= <em>153</em></span></h2>
+          <p class="sh-text">각 자리를 세제곱해 더하면 다시 153. 세제곱은 정육면체, 성전의 지성소도 정육면체였습니다.</p>
+        </div>
+        <div class="sh-ch">
+          <p class="label">03 · 153 GOLD</p>
+          <h2 class="sh-title"><span>믿고 던진 그물,</span> <span>찢어지지 않는 금</span></h2>
+          <p class="sh-text">큐브 안의 물고기. 2007년부터 24K 순금 한 길. 끌어서 돌려 보세요.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#/make">나만의 순금 만들기</a>
+            <a class="arrow-link on-dark" href="#/p/cube-fish-pendant">큐브 물고기 펜던트<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <ol class="sh-dots" aria-label="이야기 단계">
+        <li><button type="button" class="sh-dot" aria-current="step">01 그물</button></li>
+        <li><button type="button" class="sh-dot">02 정육면체</button></li>
+        <li><button type="button" class="sh-dot">03 순금</button></li>
+      </ol>
+      <span class="badge badge-3d sh-badge">3D 렌더</span>
+      <button type="button" class="sh-skip">건너뛰기 <span aria-hidden="true">↓</span></button>
+      <span class="sh-scroll" aria-hidden="true">스크롤</span>
+    </div>
+  </section>
+
+  <!-- 두 번째: 한 상품을 세 가지로 확인 -->
+  <section class="hero hero-showcase" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <p class="label">Since 2007 · 24K Pure Gold</p>
-      <h1 id="hero-h"><span>믿고 던진 그물,</span> <span>찢어지지 않는 금</span></h1>
-      <p class="hero-lead">AI 착용컷으로 어울림을 보고, 실물 사진으로 확인하고, 3D로 돌려 보세요. 2007년부터 24K 순금 한 길, 153 GOLD는 보이는 그대로의 금을 보냅니다.</p>
+      <p class="label">See it as it is</p>
+      <h2 id="hero-h"><span>보이는 그대로의 금</span></h2>
+      <p class="hero-lead">AI 착용컷으로 어울림을 보고, 실물 사진으로 확인하고, 3D로 돌려 보세요.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#/make">나만의 순금 만들기</a>
-        <a class="arrow-link on-dark" href="#/c/all">컬렉션 보기<span aria-hidden="true">→</span></a>
+        <a class="btn btn-gold" href="#/c/all">컬렉션 보기</a>
+        <a class="arrow-link on-dark" href="#/p/chain-necklace">고급 컷팅 체인 목걸이<span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="hero-stage">${HERO_SHOWCASE()}</div>

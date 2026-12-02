@@ -555,3 +555,42 @@ img.is-wide { object-fit: contain !important; background: #fff; }
 .pd-variants { border: 0; margin: 0; padding: 0; }
 .pd-variants legend { font-size: .9rem; color: var(--ink-soft); margin-bottom: 8px; padding: 0; }
 .pd-variants .opt span { min-height: 60px; }
+
+/* ───────── 첫 화면: 스크롤로 보는 153 이야기 (3D) ───────── */
+:root { --hdr: 68px; }
+@media (min-width: 960px) { :root { --hdr: 113px; } }
+.story-hero { position: relative; height: 300vh; background: var(--meok); color: #EFEBE3; }
+.sh-sticky { position: sticky; top: var(--hdr); height: calc(100svh - var(--hdr)); overflow: hidden;
+  background: radial-gradient(55% 60% at 68% 50%, #262932 0%, var(--meok) 70%); }
+@media (max-width: 959px) { .sh-sticky { background: radial-gradient(70% 45% at 50% 32%, #262932 0%, var(--meok) 70%); } }
+.sh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.sh-canvas:active { cursor: grabbing; }
+.sh-copy { position: absolute; z-index: 2; display: grid; pointer-events: none;
+  left: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); top: 50%; transform: translateY(-50%); width: min(560px, 44vw); }
+@media (max-width: 959px) { .sh-copy { top: auto; bottom: 96px; transform: none; right: var(--gutter); width: auto; } }
+.sh-ch { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.sh-ch.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.sh-ch .label { color: var(--gold-on-dark); }
+.sh-title { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.8rem); line-height: 1.22; font-weight: 500; color: #F5F2EC; letter-spacing: -.03em; }
+.sh-title span { display: block; white-space: nowrap; }
+.sh-title em { font-style: normal; color: var(--gold-on-dark); }
+.sh-text { margin-top: 20px; color: #B9B6AE; max-width: 26em; }
+.sh-ch .hero-cta { margin-top: 32px; }
+.sh-dots { position: absolute; z-index: 3; list-style: none; margin: 0; padding: 0; display: flex; gap: 4px;
+  left: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); bottom: 28px; }
+.sh-dot { min-height: 44px; padding: 0 12px 0 0; margin-right: 12px; background: none; border: 0; color: #7E828C; cursor: pointer; font-size: .8rem; letter-spacing: .1em; position: relative; }
+.sh-dot[aria-current="step"] { color: var(--gold-on-dark); }
+.sh-dot[aria-current="step"]::after { content: ''; position: absolute; left: 0; right: 12px; bottom: 8px; height: 1px; background: var(--gold-on-dark); }
+.sh-badge { left: auto !important; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); top: 20px !important; }
+.sh-skip { position: absolute; z-index: 3; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); bottom: 28px;
+  min-height: 44px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid #555963; color: #B9B6AE; cursor: pointer; font-size: .85rem; }
+.sh-scroll { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: .7rem; letter-spacing: .3em; color: #7E828C; padding-bottom: 34px; }
+.sh-scroll::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 26px; background: linear-gradient(#7E828C, transparent); animation: sh-line 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes sh-line { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.story-hero[data-ch="2"] .sh-scroll { opacity: 0; }
+@media (max-width: 959px) { .sh-scroll { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sh-ch { transition: none; } .sh-scroll::after { animation: none; } }
+/* 쇼케이스는 이제 두 번째 섹션 */
+.hero-showcase h2 { font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3.3rem); line-height: 1.25; color: #F5F2EC; font-weight: 500; }
+.hero-showcase h2 span { display: block; }
+.hero-showcase { border-top: 1px solid var(--line-dark); }

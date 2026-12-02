@@ -46,6 +46,8 @@ function route() {
   if (page === 'make') bindMake(main);
   const v = main.querySelector('.viewer');
   if (v) import('./viewer.js').then((m) => m.initViewer(v));
+  const sh = main.querySelector('.story-hero');
+  if (sh) import('./storyHero.js').then((m) => m.initStoryHero(sh));
   const t = { '': '153 GOLD — 믿을 수 있는 금', story: '153 이야기 — 153 GOLD', make: '나만의 순금 만들기 — 153 GOLD' }[page];
   const h1 = main.querySelector('h1');
   document.title = t || `${h1 ? h1.textContent.trim() : ''} — 153 GOLD`;
