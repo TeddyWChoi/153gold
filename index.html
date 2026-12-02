@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <!-- 작은 크기는 면형 심볼 (선형은 16~32px에서 흐려짐) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/153gold-symbol-gold.svg" />
+  <link rel="apple-touch-icon" href="./assets/logo/v2/153gold-symbol-gold.png" />
+  <title>153 GOLD — 믿을 수 있는 금</title>
+  <meta name="description" content="2007년부터 24K 순금 한 길. 153 GOLD 공식 온라인 스토어." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    // 첫 페인트 전에 저장된 글자 크기를 적용 (깜빡임 방지)
+    try {
+      var s = localStorage.getItem('153gold:fontScale');
+      if (s) document.documentElement.dataset.scale = s;
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="./assets/index-gWh_PRoa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B0T4M693.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-skip>본문으로 건너뛰기</a>
+
+  <p class="notice">2007년부터 24K 순금 한 길 · 모든 상품 실물 사진 공개</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="h-left">
+        <button type="button" class="icon-btn h-icon" data-open="menu" aria-label="전체 메뉴" aria-controls="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+        <button type="button" class="icon-btn h-icon" data-open="search" aria-label="검색">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+
+      <a class="brand" href="#/" aria-label="153 GOLD 홈">
+        <picture>
+          <img class="logo logo-wide" src="./assets/logo/v2/153gold-logo-horizontal-gold.png" alt="153 GOLD" width="167" height="50" />
+        </picture>
+        <picture>
+          <img class="logo logo-sym" src="./assets/logo/v2/153gold-symbol-gold.png" alt="153 GOLD" width="34" height="40" />
+        </picture>
+      </a>
+
+      <div class="h-right">
+        <div class="font-ctrl" role="group" aria-label="글자 크기">
+          <button type="button" class="fs-btn" data-fs="down" aria-label="글자 작게">가<span aria-hidden="true">−</span></button>
+          <output class="fs-level" aria-live="polite">100%</output>
+          <button type="button" class="fs-btn" data-fs="up" aria-label="글자 크게">가<span aria-hidden="true">+</span></button>
+        </div>
+        <button type="button" class="icon-btn h-icon cart-btn" data-open="cart" aria-label="장바구니" aria-controls="cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+          <span class="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="cat-nav" aria-label="카테고리"></nav>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <!-- 서비스 안내 띠 -->
+  <ul class="service">
+    <li><b>24K 순금</b><span>순도 99.9%, 섞지 않습니다</span></li>
+    <li><b>보증서 동봉</b><span>모든 상품에 품질 보증서</span></li>
+    <li><b>실물 사진</b><span>촬영일과 중량을 함께</span></li>
+    <li><b>2007년부터</b><span>20년 순금 한 길</span></li>
+  </ul>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="logo" src="./assets/logo/v2/153gold-logo-horizontal-white.png" alt="153 GOLD" width="134" height="40" />
+        <span>since 2007 · 24K 순금 주얼리</span>
+      </div>
+      <div class="footer-cols">
+        <div><h2>쇼핑</h2><ul class="footer-links" data-footer-cats></ul></div>
+        <div><h2>153 GOLD</h2><ul class="footer-links"><li><a href="#/story">153 이야기</a></li><li><a href="#/p/cube-fish-pendant">시그니처 3D</a></li></ul></div>
+        <div><h2>고객센터</h2><p class="footer-note">[운영시간 · 전화 · 이메일 — 확인 후 기입]</p></div>
+      </div>
+      <p class="footer-note">[상호 · 대표자 · 사업자등록번호 · 통신판매업신고 · 주소 — 확인 후 기입]</p>
+      <p class="footer-note">홍익대학교 IDAS 거시디자인경영 II · 디자인 오딧 프로토타입</p>
+    </div>
+  </footer>
+
+  <!-- 전체 메뉴 (왼쪽 서랍) -->
+  <div class="drawer drawer-left" id="menu" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+      <div class="drawer-head"><b>전체 메뉴</b><button type="button" class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <ul class="menu-list" data-menu-cats></ul>
+      <ul class="menu-list sub"><li><a href="#/story">153 이야기</a></li><li><a href="#/p/cube-fish-pendant">시그니처 3D 보기</a></li></ul>
+    </div>
+    <div class="drawer-dim" data-close></div>
+  </div>
+
+  <!-- 장바구니 (오른쪽 서랍) -->
+  <div class="drawer drawer-right" id="cart" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="장바구니">
+      <div class="drawer-head"><b>장바구니</b><button type="button" class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <div class="cart-body"></div>
+    </div>
+    <div class="drawer-dim" data-close></div>
+  </div>
+
+  <!-- 검색 -->
+  <div class="drawer drawer-top" id="search" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="검색">
+      <form class="search-form" role="search">
+        <label for="q" class="sr-only">상품 검색</label>
+        <input id="q" name="q" type="search" placeholder="상품 이름이나 종류 (예: 반지, 체인)" autocomplete="off" />
+        <button type="submit" class="btn btn-solid">검색</button>
+        <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+      </form>
+    </div>
+    <div class="drawer-dim" data-close></div>
+  </div>
+
+</body>
+</html>
