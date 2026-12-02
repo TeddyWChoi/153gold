@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.0 126.0" width="106" height="126" role="img" aria-label="153 GOLD 심볼">
+<title>153 GOLD 심볼</title>
+<g transform="translate(0.00 0.00)"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-5" y="-5" width="116" height="136">
+    <rect x="-5" y="-5" width="116" height="136" fill="#fff"/>
+    <path d="M0 29 L53 58 L106 29 M53 58 L53 126" fill="none" stroke="#000" stroke-width="1.7"/>
+    <path d="M13 72.6 C29 58 60 54 80 73 C60 92 29 87.5 13 72.6 Z" fill="#000"/><path d="M74 70.5 C83 65.5 89 62 94 58.4 C92 64 87 69.5 80 73.2 Z" fill="#000"/><path d="M74 75.1 C83 80.1 89 83.6 94 87.2 C92 81.6 87 76.1 80 72.4 Z" fill="#000"/>
+  </mask></defs>
+  <path d="M53 0 L106 29 L106 97 L53 126 L0 97 L0 29 Z" fill="#1D2433" mask="url(#m)"/></g>
+</svg>
