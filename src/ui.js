@@ -24,10 +24,27 @@ export const LINE_SYMBOL = `<svg class="line-symbol" viewBox="50.5 42 176 200" a
 
 export function don(g) {
   const d = g / 3.75;
-  return Math.abs(d - Math.round(d)) < 0.02 ? `${Math.round(d)}돈` : `${d.toFixed(1)}돈`;
+  return Math.abs(d - Math.round(d)) < 0.02 ? `${Math.round(d)}돈` : `${Number(d.toFixed(1))}돈`;
 }
-export const priceText = (p) => (p.price ? `${p.price.toLocaleString('ko-KR')}원` : '시세 연동가 · 확인 중');
-export const weightText = (p) => (p.weight ? `${p.weight}g (${don(p.weight)})` : '확인 중');
+// 중량 옵션(variants)이 있으면: 가격은 최저가~, 중량은 범위
+const won = (n) => `${n.toLocaleString('ko-KR')}원`;
+export const priceText = (p) => {
+  if (p.variants?.length) {
+    const min = Math.min(...p.variants.map((v) => v.price));
+    return p.variants.length > 1 ? `${won(min)}~` : won(min);
+  }
+  return p.price ? won(p.price) : '시세 연동가 · 확인 중';
+};
+export const variantLabel = (v) => `${v.don}돈 · ${v.weight}g`;
+export const weightText = (p) => {
+  if (p.variants?.length) {
+    const ws = p.variants.map((v) => v.weight);
+    const lo = Math.min(...ws), hi = Math.max(...ws);
+    return lo === hi ? `${lo}g (${don(lo)})` : `${lo}g ~ ${hi}g`;
+  }
+  return p.weight ? `${p.weight}g (${don(p.weight)})` : '확인 중';
+};
+export const priceOf = (v) => won(v.price);
 
 // ── 저장소 (localStorage, 실패해도 동작) ──
 function store(key) {

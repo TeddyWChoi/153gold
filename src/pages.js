@@ -4,7 +4,7 @@
 import { PRODUCTS, CATEGORIES, OCCASIONS, MAKER, catBySlug, productById } from './data.js';
 import {
   BASE, IMG, esc, seal, LINE_SYMBOL, productCard, rail, cardMedia, firstKind,
-  priceText, weightText, don, addToCart, toggleWish, wish,
+  priceText, weightText, don, addToCart, toggleWish, wish, variantLabel, priceOf,
 } from './ui.js';
 
 const realOf = (id) => `${BASE}assets/products/${id}-real.jpg`;
@@ -294,13 +294,14 @@ export function product(id) {
       <div class="pd-info">
         <p class="pd-cat">${c.name}${p.signature ? ' · 시그니처' : ''}${p.sample ? ' · 예시 상품' : ''}</p>
         <h1>${esc(p.name)}</h1>
-        <p class="pd-price">${p.concept ? '출시 예정' : priceText(p)}</p>
+        <p class="pd-price">${p.concept ? '출시 예정' : p.variants ? priceOf(p.variants[0]) : priceText(p)}</p>
         <dl class="spec">
           <div><dt>소재</dt><dd>24K 순금 (99.9%)</dd></div>
-          <div><dt>중량</dt><dd>${weightText(p)}</dd></div>
+          <div><dt>중량</dt><dd class="pd-weight">${weightText(p)}</dd></div>
           <div><dt>구성</dt><dd>보증서 · 153 GOLD 케이스</dd></div>
         </dl>
         ${p.concept ? `<p class="pd-concept"><span>큐브 물고기 시그니처는 출시 준비 중입니다. 3D로 먼저 만나 보세요.</span></p>` : `
+        ${p.variants && p.variants.length > 1 ? `<fieldset class="pd-variants"><legend>중량</legend><div class="opts">${p.variants.map((v, i) => `<label class="opt"><input type="radio" name="variant" value="${i}" ${i === 0 ? 'checked' : ''} /><span>${v.don}돈<small>${v.weight}g · ${priceOf(v)}</small></span></label>`).join('')}</div></fieldset>` : ''}
         <div class="qty" role="group" aria-label="수량">
           <button type="button" class="icon-btn" data-qty="-1" aria-label="수량 줄이기">−</button>
           <output class="qty-n" aria-live="polite">1</output>
@@ -495,8 +496,21 @@ export function bindProduct(root, id) {
     n = Math.max(1, Math.min(99, n + Number(b.dataset.qty)));
     out.textContent = n;
   }));
+  // 중량 옵션: 고르면 가격·중량이 바뀌고, 그 옵션으로 담김
+  let vi = 0;
+  const setVariant = () => {
+    if (!p.variants) return;
+    const v = p.variants[vi];
+    root.querySelector('.pd-price').textContent = priceOf(v);
+    root.querySelector('.pd-weight').textContent = `${v.weight}g (${don(v.weight)})`;
+  };
+  root.querySelectorAll('input[name="variant"]').forEach((r) => r.addEventListener('change', () => { vi = Number(r.value); setVariant(); }));
+  setVariant();
   root.querySelector('[data-add]')?.addEventListener('click', () => {
-    addToCart(p.id, n);
+    if (p.variants) {
+      const v = p.variants[vi];
+      addToCart(p.id, n, { summary: variantLabel(v), price: v.price, weight: v.weight });
+    } else addToCart(p.id, n);
     document.dispatchEvent(new CustomEvent('cart:open'));
   });
   const wb = root.querySelector('[data-wish-big]');

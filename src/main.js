@@ -118,7 +118,7 @@ function renderCart() {
     const k = key || id;
     return `<li class="cart-item">
       <a class="cart-thumb" href="${href}">${cardMedia(p, firstKind(p))}</a>
-      <div><a href="${href}"><b>${esc(p.name)}</b></a>${opts ? `<p class="cart-opts">${esc(opts.summary)}</p>` : ''}<p>${priceText(p)}</p>
+      <div><a href="${href}"><b>${esc(p.name)}</b></a>${opts ? `<p class="cart-opts">${esc(opts.summary)}</p>` : ''}<p>${opts?.price ? `${opts.price.toLocaleString('ko-KR')}원` : priceText(p)}</p>
         <div class="qty sm" role="group" aria-label="${esc(p.name)} 수량">
           <button type="button" class="icon-btn" data-cq="${esc(k)}" data-d="-1" aria-label="수량 줄이기">−</button><output>${qty}</output>
           <button type="button" class="icon-btn" data-cq="${esc(k)}" data-d="1" aria-label="수량 늘리기">+</button>
