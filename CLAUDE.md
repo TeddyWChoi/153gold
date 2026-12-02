@@ -57,7 +57,8 @@
 ## 기술
 - Vite + vanilla JS + three.js (버전 고정, 2주 이상 지난 릴리스)
 - 이미지는 /public/assets 에 두고, 아직 없는 이미지는 명확한 자리 표시로
-- 배포: Netlify 또는 GitHub Pages
+- 배포: GitHub Pages — https://teddywchoi.github.io/153gold/ (저장소 https://github.com/TeddyWChoi/153gold)
+  - 소스는 `main`, 배포는 `gh-pages` 브랜치(빌드 결과물). 다시 배포: `npm run build` → `dist/`에 `.nojekyll` 추가 → `dist`를 gh-pages로 force push. Pages 설정의 소스는 gh-pages / root.
 - 접근성: 명도 대비 WCAG AA, 모든 이미지 alt
 
 ## 아직 없는 자료 (받으면 교체)
