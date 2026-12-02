@@ -2,7 +2,7 @@
 import { initFontScale } from './fontScale.js';
 import { CATEGORIES, productById } from './data.js';
 import { cart, wish, bindWish, bindRails, IMG, cardMedia, firstKind, priceText, esc } from './ui.js';
-import { home, category, product, story, search, notFound, bindProduct, bindShowcase, make, bindMake } from './pages.js';
+import { home, category, product, story, search, notFound, bindProduct, bindShowcase, bindHeroSlider, make, bindMake } from './pages.js';
 
 initFontScale();
 
@@ -43,10 +43,11 @@ function route() {
   reveal(main);
   if (page === 'p') bindProduct(main, a);
   bindShowcase(main);
+  bindHeroSlider(main);
   if (page === 'make') bindMake(main);
   const v = main.querySelector('.viewer');
   if (v) import('./viewer.js').then((m) => m.initViewer(v));
-  const sh = main.querySelector('.story-hero');
+  const sh = main.querySelector('.hs-slide.story-hero');
   if (sh) import('./storyHero.js').then((m) => m.initStoryHero(sh));
   const t = { '': '153 GOLD — 믿을 수 있는 금', story: '153 이야기 — 153 GOLD', make: '나만의 순금 만들기 — 153 GOLD' }[page];
   const h1 = main.querySelector('h1');

@@ -134,6 +134,50 @@ export function bindShowcase(root) {
   });
 }
 
+// 첫 화면 슬라이더: 8초마다 넘어가고, 손대면 멈춤
+export function bindHeroSlider(root) {
+  const box = root.querySelector('.hs');
+  if (!box) return;
+  const slides = [...box.querySelectorAll('.hs-slide')];
+  const tabs = [...box.querySelectorAll('.hs-tab')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 8000;
+  let i = 0, timer = 0, auto = !reduced;
+  const go = (n) => {
+    i = (n + slides.length) % slides.length;
+    box.style.setProperty('--i', i);
+    slides.forEach((s, k) => { const on = k === i; s.dataset.active = String(on); s.toggleAttribute('inert', !on); });
+    tabs.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
+    const vid = box.querySelector('.show-video');
+    if (vid && !reduced) i === 1 ? vid.play().catch(() => {}) : vid.pause();
+    schedule();
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    box.classList.toggle('is-auto', auto);
+    if (!auto) return;
+    // 진행선 애니메이션 다시 시작
+    box.classList.remove('is-run'); void box.offsetWidth; box.classList.add('is-run');
+    timer = setTimeout(() => { if (box.isConnected) go(i + 1); }, DUR);
+  };
+  const stop = () => { auto = false; schedule(); };
+  tabs.forEach((t) => t.addEventListener('click', () => { stop(); go(+t.dataset.go); }));
+  box.querySelectorAll('.hs-arrow').forEach((b) => b.addEventListener('click', () => { stop(); go(i + +b.dataset.step); }));
+  box.addEventListener('hero:interact', stop);
+  box.querySelectorAll('[data-show-tab]').forEach((t) => t.addEventListener('click', stop));
+  box.addEventListener('focusin', (e) => { if (!e.target.closest('.hs-bar')) stop(); });
+  // 쓸어 넘기기 (3D·영상 위에서는 회전·조작이 먼저)
+  let sx = null, sy = 0;
+  box.addEventListener('touchstart', (e) => { if (e.target.closest('canvas, .viewer-stage')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { stop(); go(i + (dx < 0 ? 1 : -1)); }
+    sx = null;
+  });
+  go(0);
+}
+
 // ───────── 홈 ─────────
 // 참고: 설화수(절제·여백), TASAKI(비대칭 편집 배치), 온지음(얇은 선·한 글자 라벨)
 export function home() {
@@ -149,54 +193,47 @@ export function home() {
   };
 
   return `
-  <!-- 첫 화면: 스크롤로 보는 153 이야기 (3D) -->
-  <section class="story-hero" aria-label="153 이야기" data-ch="0">
-    <div class="sh-sticky">
-      <canvas class="sh-canvas" aria-label="153 이야기 3D 렌더: 그물, 정육면체 세 개, 큐브 물고기"></canvas>
-      <div class="sh-copy">
-        <div class="sh-ch is-on">
-          <p class="label">01 · 요한복음 21장</p>
-          <h1 class="sh-title"><span>밤새 비어 있던 그물,</span> <span>믿고 다시 던지자</span> <span><em>153</em>마리</span></h1>
-          <p class="sh-text">그래도 그물은 찢어지지 않았습니다.</p>
-        </div>
-        <div class="sh-ch">
-          <p class="label">02 · 트리플 큐브 수</p>
-          <h2 class="sh-title"><span>1³ + 5³ + 3³</span> <span>= <em>153</em></span></h2>
-          <p class="sh-text">각 자리를 세제곱해 더하면 다시 153. 세제곱은 정육면체, 성전의 지성소도 정육면체였습니다.</p>
-        </div>
-        <div class="sh-ch">
-          <p class="label">03 · 153 GOLD</p>
-          <h2 class="sh-title"><span>믿고 던진 그물,</span> <span>찢어지지 않는 금</span></h2>
-          <p class="sh-text">큐브 안의 물고기. 2007년부터 24K 순금 한 길. 끌어서 돌려 보세요.</p>
+  <!-- 첫 화면: 두 장 슬라이더 — 01 큐브 물고기 순금(3D) · 02 보이는 그대로의 금(AI·실물·3D) -->
+  <section class="hs" aria-roledescription="carousel" aria-label="153 GOLD 소개">
+    <div class="hs-track">
+      <div class="hs-slide hero story-hero" id="hs-1" role="group" aria-roledescription="slide" aria-label="1 / 2" data-active="true">
+        <div class="hero-copy">
+          <p class="label">153 GOLD · Since 2007</p>
+          <h1><span>믿고 던진 그물,</span> <span>찢어지지 않는 <em>금</em></span></h1>
+          <p class="hero-lead">큐브 안의 물고기. 2007년부터 24K 순금 한 길. 끌어서 돌려 보세요.</p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="#/make">나만의 순금 만들기</a>
             <a class="arrow-link on-dark" href="#/p/cube-fish-pendant">큐브 물고기 펜던트<span aria-hidden="true">→</span></a>
           </div>
         </div>
+        <div class="hero-stage sh-stage">
+          <canvas class="sh-canvas" role="img" aria-label="큐브 물고기 펜던트 3D 렌더. 끌어서 돌려 볼 수 있음"></canvas>
+          <span class="badge badge-3d">3D 렌더</span>
+        </div>
       </div>
-      <ol class="sh-dots" aria-label="이야기 단계">
-        <li><button type="button" class="sh-dot" aria-current="step">01 그물</button></li>
-        <li><button type="button" class="sh-dot">02 정육면체</button></li>
-        <li><button type="button" class="sh-dot">03 순금</button></li>
-      </ol>
-      <span class="badge badge-3d sh-badge">3D 렌더</span>
-      <button type="button" class="sh-skip">건너뛰기 <span aria-hidden="true">↓</span></button>
-      <span class="sh-scroll" aria-hidden="true">스크롤</span>
-    </div>
-  </section>
-
-  <!-- 두 번째: 한 상품을 세 가지로 확인 -->
-  <section class="hero hero-showcase" aria-labelledby="hero-h">
-    <div class="hero-copy">
-      <p class="label">See it as it is</p>
-      <h2 id="hero-h"><span>보이는 그대로의 금</span></h2>
-      <p class="hero-lead">AI 착용컷으로 어울림을 보고, 실물 사진으로 확인하고, 3D로 돌려 보세요.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold" href="#/c/all">컬렉션 보기</a>
-        <a class="arrow-link on-dark" href="#/p/chain-necklace">고급 컷팅 체인 목걸이<span aria-hidden="true">→</span></a>
+      <div class="hs-slide hero hero-showcase" id="hs-2" role="group" aria-roledescription="slide" aria-label="2 / 2" data-active="false" inert>
+        <div class="hero-copy">
+          <p class="label">See it as it is</p>
+          <h2><span>보이는 그대로의 금</span></h2>
+          <p class="hero-lead">AI 착용컷으로 어울림을 보고, 실물 사진으로 확인하고, 3D로 돌려 보세요.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#/c/all">컬렉션 보기</a>
+            <a class="arrow-link on-dark" href="#/p/chain-necklace">고급 컷팅 체인 목걸이<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-stage">${HERO_SHOWCASE()}</div>
       </div>
     </div>
-    <div class="hero-stage">${HERO_SHOWCASE()}</div>
+    <div class="hs-bar">
+      <div class="hs-tabs">
+        <button type="button" class="hs-tab" data-go="0" aria-controls="hs-1" aria-current="true"><span>01</span> 순금<i aria-hidden="true"></i></button>
+        <button type="button" class="hs-tab" data-go="1" aria-controls="hs-2"><span>02</span> 보이는 그대로의 금<i aria-hidden="true"></i></button>
+      </div>
+      <div class="hs-arrows">
+        <button type="button" class="hs-arrow" data-step="-1" aria-label="이전 슬라이드">←</button>
+        <button type="button" class="hs-arrow" data-step="1" aria-label="다음 슬라이드">→</button>
+      </div>
+    </div>
   </section>
 
   <section class="sec" aria-labelledby="cats-h">
